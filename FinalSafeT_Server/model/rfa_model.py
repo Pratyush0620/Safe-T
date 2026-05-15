@@ -11,7 +11,7 @@ from sklearn.exceptions import NotFittedError
 
 
 def train_ai_model():
-    df = pd.read_csv("train_data_updated2.csv")
+    df = pd.read_csv("FinalSafeT_Server/data/train_data_updated.csv")
 
     X = df[["Gender", "Age", "Diabetes", "Asthma", "Heart_Disease"]]
 
@@ -42,14 +42,14 @@ def train_ai_model():
     model.fit(X_scaled, y)
 
     # Save model and scaler as .pkl files
-    joblib.dump(model, "ai_model.pkl")
-    joblib.dump(scaler, "scaler.pkl")
+    joblib.dump(model, "FinalSafeT_Server/model/ai_model.pkl")
+    joblib.dump(scaler, "FinalSafeT_Server/model/scaler.pkl")
 
-    print("Model saved as ai_model.pkl")
-    print("Scaler saved as scaler.pkl")
+    print("Model saved as FinalSafeT_Server/model/ai_model.pkl")
+    print("Scaler saved as FinalSafeT_Server/model/scaler.pkl")
 
-    model = joblib.load("ai_model.pkl")
-    scaler = joblib.load("scaler.pkl")
+    model = joblib.load("FinalSafeT_Server/model/ai_model.pkl")
+    scaler = joblib.load("FinalSafeT_Server/model/scaler.pkl")
 
     return model, scaler
 
